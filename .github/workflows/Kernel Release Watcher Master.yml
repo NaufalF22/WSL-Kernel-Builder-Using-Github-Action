@@ -16,7 +16,7 @@ jobs:
       new_release: ${{ steps.compare.outputs.new_release }}
       latest_version: ${{ steps.fetch.outputs.latest_version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Fetch latest kernel release
         id: fetch
@@ -60,7 +60,7 @@ jobs:
     if: needs.check-release.outputs.new_release == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Trigger x86.yml
         run: |
           gh workflow run .github/workflows/x86_master.yml
